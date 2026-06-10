@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Duygu Hanım, Sana Özel ✿</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --deep: #1a0510;
+    --rose: #e8447a;
+    --pink: #f7c5d5;
+    --gold: #c9956a;
+    --cream: #fff5f8;
+    --soft: #fde8ef;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--cream);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 40px;
+    background: rgba(26,5,16,0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(232,68,122,0.15);
+  }
+  .nav-logo { font-family:'Playfair Display',serif; font-size:1.25rem; color:var(--pink); }
+  .nav-links { display:flex; gap:28px; list-style:none; }
+  .nav-links a {
+    color:rgba(247,197,213,0.7); text-decoration:none;
+    font-size:0.82rem; letter-spacing:0.08em; text-transform:uppercase;
+    transition:color 0.2s;
+  }
+  .nav-links a:hover { color:var(--rose); }
+
+  /* hamburger */
+  .nav-burger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:4px; }
+  .nav-burger span { display:block; width:22px; height:2px; background:var(--pink); border-radius:2px; transition:all 0.3s; }
+
+  /* ── HEARTS GLOBAL LAYER ── */
+  #hearts-layer {
+    position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden;
+  }
+  .hrt {
+    position:absolute; bottom:-40px; opacity:0;
+    font-size:16px; color:var(--rose);
+    animation: heartRise linear infinite;
+    will-change: transform, opacity;
+  }
+  @keyframes heartRise {
+    0%   { transform:translateY(0) scale(0.7) rotate(-8deg); opacity:0; }
+    8%   { opacity:0.7; }
+    88%  { opacity:0.5; }
+    100% { transform:translateY(-110vh) scale(1.15) rotate(12deg); opacity:0; }
+  }
+  .hrt:nth-child(1)  { left:4%;   font-size:12px; animation-duration:12s; animation-delay:0s;   color:#e8447a; }
+  .hrt:nth-child(2)  { left:11%;  font-size:18px; animation-duration:15s; animation-delay:2s;   color:#f7c5d5; }
+  .hrt:nth-child(3)  { left:19%;  font-size:11px; animation-duration:10s; animation-delay:4s;   color:#c9956a; }
+  .hrt:nth-child(4)  { left:27%;  font-size:20px; animation-duration:14s; animation-delay:1s;   color:#e8447a; }
+  .hrt:nth-child(5)  { left:36%;  font-size:13px; animation-duration:11s; animation-delay:5.5s; color:#fde8ef; }
+  .hrt:nth-child(6)  { left:44%;  font-size:16px; animation-duration:16s; animation-delay:3s;   color:#e8447a; }
+  .hrt:nth-child(7)  { left:53%;  font-size:10px; animation-duration:9s;  animation-delay:7s;   color:#f7c5d5; }
+  .hrt:nth-child(8)  { left:61%;  font-size:22px; animation-duration:13s; animation-delay:0.5s; color:#e8447a; }
+  .hrt:nth-child(9)  { left:70%;  font-size:14px; animation-duration:17s; animation-delay:6s;   color:#c9956a; }
+  .hrt:nth-child(10) { left:79%;  font-size:11px; animation-duration:12s; animation-delay:8s;   color:#f7c5d5; }
+  .hrt:nth-child(11) { left:87%;  font-size:19px; animation-duration:10s; animation-delay:2.5s; color:#e8447a; }
+  .hrt:nth-child(12) { left:94%;  font-size:13px; animation-duration:14s; animation-delay:9s;   color:#fde8ef; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height:100vh;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    position:relative; overflow:hidden;
+    padding: 80px 20px 40px;
+    background: radial-gradient(ellipse at 50% 55%, #3d0a20 0%, #1a0510 60%);
+  }
+
+  /* falling petals */
+  .petals-bg { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+  .petal {
+    position:absolute; border-radius:150% 0 150% 0; opacity:0;
+    animation:fall linear infinite; will-change:transform,opacity;
+  }
+  @keyframes fall {
+    0%   { transform:translateY(-60px) rotate(0deg); opacity:0; }
+    8%   { opacity:0.5; }
+    92%  { opacity:0.4; }
+    100% { transform:translateY(105vh) rotate(540deg); opacity:0; }
+  }
+  .petal:nth-child(1) {left:5%;w:10px;height:16px;background:#e8447a;animation-duration:9s;animation-delay:0s}
+  .petal:nth-child(1)  { left:5%;  width:10px; height:16px; background:#e8447a; animation-duration:9s;  animation-delay:0s; }
+  .petal:nth-child(2)  { left:14%; width:8px;  height:13px; background:#f7c5d5; animation-duration:12s; animation-delay:1.5s; }
+  .petal:nth-child(3)  { left:24%; width:11px; height:17px; background:#c9956a; animation-duration:8s;  animation-delay:3s; }
+  .petal:nth-child(4)  { left:35%; width:7px;  height:12px; background:#f7c5d5; animation-duration:14s; animation-delay:0.8s; }
+  .petal:nth-child(5)  { left:46%; width:9px;  height:15px; background:#e8447a; animation-duration:10s; animation-delay:2s; }
+  .petal:nth-child(6)  { left:56%; width:11px; height:17px; background:#fde8ef; animation-duration:9.5s;animation-delay:4s; }
+  .petal:nth-child(7)  { left:66%; width:8px;  height:12px; background:#e8447a; animation-duration:13s; animation-delay:1s; }
+  .petal:nth-child(8)  { left:75%; width:10px; height:16px; background:#f7c5d5; animation-duration:8.5s;animation-delay:3.5s; }
+  .petal:nth-child(9)  { left:84%; width:7px;  height:11px; background:#c9956a; animation-duration:11s; animation-delay:5s; }
+  .petal:nth-child(10) { left:92%; width:12px; height:18px; background:#f7c5d5; animation-duration:9s;  animation-delay:2.5s; }
+
+  .hero-flower-wrap {
+    position:relative; z-index:2;
+    display:flex; flex-direction:column; align-items:center;
+    gap:28px;
+  }
+  .flower-svg {
+    width:clamp(160px,40vw,220px); height:clamp(160px,40vw,220px);
+    animation:flowerBloom 1.6s cubic-bezier(0.22,1,0.36,1) forwards;
+  }
+  @keyframes flowerBloom {
+    0%   { transform:scale(0) rotate(-15deg); opacity:0; }
+    60%  { transform:scale(1.08) rotate(4deg); opacity:1; }
+    80%  { transform:scale(0.97) rotate(-2deg); }
+    100% { transform:scale(1) rotate(0deg); opacity:1; }
+  }
+  .flower-petal {
+    transform-origin:110px 130px;
+    animation:petalBreath 4s ease-in-out infinite;
+    animation-delay:1.6s;
+  }
+  @keyframes petalBreath {
+    0%,100% { transform:scale(1); }
+    50%     { transform:scale(1.04); }
+  }
+  .hero-title {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(2.4rem,8vw,5rem); font-weight:700; line-height:1.08;
+    text-align:center; color:var(--cream);
+    opacity:0; animation:fadeUp 0.9s 0.9s cubic-bezier(0.22,1,0.36,1) forwards;
+  }
+  .hero-title span { color:var(--rose); font-style:italic; }
+  .hero-sub {
+    font-size:clamp(0.78rem,2.5vw,1rem); color:rgba(247,197,213,0.7);
+    letter-spacing:0.12em; text-transform:uppercase; text-align:center; font-weight:300;
+    opacity:0; animation:fadeUp 0.9s 1.3s cubic-bezier(0.22,1,0.36,1) forwards;
+  }
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(24px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  .hero-cta {
+    opacity:0; animation:fadeUp 0.9s 1.7s cubic-bezier(0.22,1,0.36,1) forwards;
+    display:flex; gap:14px; flex-wrap:wrap; justify-content:center;
+  }
+  .btn {
+    padding:13px 32px; border-radius:40px;
+    font-size:0.88rem; font-weight:500; letter-spacing:0.06em;
+    cursor:pointer; border:none;
+    transition:transform 0.18s, box-shadow 0.18s;
+    text-decoration:none; display:inline-block;
+  }
+  .btn-primary {
+    background:linear-gradient(135deg,#e8447a 0%,#c9956a 100%); color:#fff;
+    box-shadow:0 8px 28px rgba(232,68,122,0.4);
+  }
+  .btn-primary:hover { transform:translateY(-2px); box-shadow:0 14px 36px rgba(232,68,122,0.5); }
+  .btn-outline {
+    background:transparent; border:1.5px solid rgba(247,197,213,0.4); color:var(--pink);
+  }
+  .btn-outline:hover { border-color:var(--rose); color:var(--rose); transform:translateY(-2px); }
+
+  /* ── SECTION COMMON ── */
+  .section-wrap { max-width:1160px; margin:0 auto; padding:80px 40px; }
+  .section-label { font-size:0.72rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--rose); margin-bottom:10px; }
+  .section-title {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(1.9rem,4vw,3rem); font-weight:700; line-height:1.15;
+    color:var(--cream); margin-bottom:18px;
+  }
+  .section-title em { color:var(--rose); font-style:italic; }
+  .divider { width:56px; height:2px; background:linear-gradient(90deg,var(--rose),transparent); margin-bottom:28px; }
+
+  /* ── ABOUT ── */
+  #about { background:linear-gradient(180deg,var(--deep) 0%,#2a0a18 100%); }
+  .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:52px; align-items:center; }
+  .about-text p { color:rgba(247,197,213,0.72); font-size:1rem; line-height:1.8; margin-bottom:14px; font-weight:300; }
+  .stat-row { display:flex; gap:36px; margin-top:28px; }
+  .stat { display:flex; flex-direction:column; gap:3px; }
+  .stat-num { font-family:'Playfair Display',serif; font-size:2.2rem; color:var(--rose); line-height:1; }
+  .stat-lab { font-size:0.78rem; color:rgba(247,197,213,0.45); letter-spacing:0.1em; text-transform:uppercase; }
+  .flowers-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .flower-card {
+    background:rgba(232,68,122,0.07); border:1px solid rgba(232,68,122,0.17);
+    border-radius:18px; padding:24px; text-align:center;
+    transition:transform 0.2s, border-color 0.2s;
+  }
+  .flower-card:hover { transform:translateY(-3px); border-color:rgba(232,68,122,0.45); }
+  .flower-card .icon { font-size:2.2rem; margin-bottom:8px; display:block; }
+  .flower-card p { font-size:0.82rem; color:rgba(247,197,213,0.6); font-weight:300; }
+
+  /* ── GALLERY ── */
+  #gallery { background:var(--deep); }
+  .gallery-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:36px; }
+  .g-card {
+    border-radius:20px; overflow:hidden;
+    background:rgba(232,68,122,0.07); border:1px solid rgba(232,68,122,0.14);
+    padding:36px 20px; text-align:center;
+    transition:transform 0.2s, box-shadow 0.2s;
+    position:relative; cursor:pointer;
+  }
+  .g-card:hover { transform:translateY(-4px); box-shadow:0 18px 48px rgba(232,68,122,0.18); }
+  .g-card:active { transform:scale(0.97); }
+  .g-card-flower { font-size:3.2rem; margin-bottom:14px; display:block; transition:transform 0.2s; }
+  .g-card:hover .g-card-flower { transform:scale(1.15); }
+  .g-card-name { font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--cream); margin-bottom:7px; }
+  .g-card-desc { font-size:0.8rem; color:rgba(247,197,213,0.58); font-weight:300; line-height:1.6; }
+  .g-card-hearts { position:absolute; top:12px; right:13px; font-size:0.72rem; color:var(--rose); letter-spacing:2px; }
+  .tap-hint { text-align:center; margin-top:16px; font-size:0.78rem; color:rgba(247,197,213,0.35); letter-spacing:0.06em; }
+
+  /* ── FLOWER MODAL ── */
+  .modal-overlay {
+    position:fixed; inset:0; z-index:300;
+    background:rgba(10,2,8,0.88);
+    backdrop-filter:blur(10px);
+    display:flex; align-items:center; justify-content:center;
+    padding:20px;
+    opacity:0; pointer-events:none;
+    transition:opacity 0.25s;
+  }
+  .modal-overlay.open { opacity:1; pointer-events:all; }
+  .modal-box {
+    background:linear-gradient(145deg,#2a0a18,#1a0510);
+    border:1px solid rgba(232,68,122,0.3);
+    border-radius:28px; padding:44px 36px;
+    max-width:380px; width:100%; text-align:center;
+    box-shadow:0 30px 80px rgba(232,68,122,0.25);
+    transform:scale(0.9); transition:transform 0.28s cubic-bezier(0.22,1,0.36,1);
+    position:relative;
+  }
+  .modal-overlay.open .modal-box { transform:scale(1); }
+  .modal-flower { font-size:5rem; margin-bottom:16px; display:block; }
+  .modal-name { font-family:'Playfair Display',serif; font-size:1.7rem; color:var(--cream); margin-bottom:8px; }
+  .modal-meaning { font-size:0.88rem; color:rgba(247,197,213,0.65); font-weight:300; line-height:1.75; margin-bottom:8px; }
+  .modal-hearts { color:var(--rose); font-size:1rem; letter-spacing:4px; margin-bottom:24px; display:block; }
+  .modal-close {
+    position:absolute; top:16px; right:18px;
+    background:none; border:none; color:rgba(247,197,213,0.5);
+    font-size:1.4rem; cursor:pointer; line-height:1;
+    transition:color 0.2s;
+  }
+  .modal-close:hover { color:var(--rose); }
+
+  /* ── MESSAGE ── */
+  #message { background:linear-gradient(180deg,#2a0a18 0%,var(--deep) 100%); }
+  .message-inner { max-width:620px; margin:0 auto; text-align:center; }
+  .message-inner .section-title { text-align:center; }
+  .message-inner .divider { margin:0 auto 28px; }
+  .wp-card {
+    background:rgba(37,211,102,0.07); border:1px solid rgba(37,211,102,0.22);
+    border-radius:24px; padding:40px 32px;
+    display:flex; flex-direction:column; align-items:center; gap:18px;
+    transition:border-color 0.2s, box-shadow 0.2s;
+    margin-top:32px;
+  }
+  .wp-card:hover { border-color:rgba(37,211,102,0.45); box-shadow:0 0 56px rgba(37,211,102,0.09); }
+  .wp-icon {
+    width:68px; height:68px; border-radius:50%;
+    background:linear-gradient(135deg,#25d366,#128c7e);
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.9rem; box-shadow:0 8px 28px rgba(37,211,102,0.3);
+  }
+  .wp-label { font-family:'Playfair Display',serif; font-size:1.35rem; color:var(--cream); }
+  .wp-sub { font-size:0.82rem; color:rgba(247,197,213,0.45); font-weight:300; }
+  .btn-wp {
+    background:linear-gradient(135deg,#25d366,#128c7e); color:#fff;
+    padding:15px 42px; border-radius:40px;
+    font-size:0.92rem; font-weight:500; letter-spacing:0.04em;
+    text-decoration:none; display:inline-block;
+    box-shadow:0 8px 28px rgba(37,211,102,0.3);
+    transition:transform 0.18s, box-shadow 0.18s;
+  }
+  .btn-wp:hover { transform:translateY(-2px); box-shadow:0 14px 40px rgba(37,211,102,0.42); }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align:center; padding:36px 24px;
+    border-top:1px solid rgba(232,68,122,0.1);
+    color:rgba(247,197,213,0.3); font-size:0.78rem; letter-spacing:0.06em;
+  }
+  footer span { color:var(--rose); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity:0; transform:translateY(28px); transition:opacity 0.65s, transform 0.65s; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+
+  /* ── MOBILE ── */
+  @media (max-width:768px) {
+    nav { padding:14px 18px; }
+    .nav-links { display:none; flex-direction:column; gap:0; position:fixed; top:56px; left:0; right:0; background:rgba(26,5,16,0.97); border-bottom:1px solid rgba(232,68,122,0.15); }
+    .nav-links.open { display:flex; }
+    .nav-links li a { display:block; padding:14px 24px; border-bottom:1px solid rgba(232,68,122,0.08); font-size:0.9rem; }
+    .nav-burger { display:flex; }
+
+    .section-wrap { padding:60px 18px; }
+    .about-grid { grid-template-columns:1fr; gap:28px; }
+    .flowers-grid { grid-template-columns:1fr 1fr; }
+    .stat-row { gap:20px; }
+    .gallery-grid { grid-template-columns:1fr 1fr; gap:12px; }
+    .g-card { padding:26px 14px; }
+    .g-card-flower { font-size:2.6rem; }
+
+    .modal-box { padding:32px 22px; }
+    .modal-flower { font-size:4rem; }
+
+    .btn { padding:12px 26px; font-size:0.84rem; }
+    .hero-cta { gap:10px; }
+  }
+  @media (max-width:400px) {
+    .gallery-grid { grid-template-columns:1fr; }
+    .flowers-grid { grid-template-columns:1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- GLOBAL HEARTS -->
+<div id="hearts-layer">
+  <div class="hrt">♥</div><div class="hrt">♡</div><div class="hrt">♥</div>
+  <div class="hrt">♡</div><div class="hrt">♥</div><div class="hrt">♡</div>
+  <div class="hrt">♥</div><div class="hrt">♡</div><div class="hrt">♥</div>
+  <div class="hrt">♡</div><div class="hrt">♥</div><div class="hrt">♡</div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">✿ Duygu Hanım, Sana Özel</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#hero" onclick="closeNav()">Ana Sayfa</a></li>
+    <li><a href="#about" onclick="closeNav()">Hakkında</a></li>
+    <li><a href="#gallery" onclick="closeNav()">Çiçekler</a></li>
+    <li><a href="#message" onclick="closeNav()">Mesaj At</a></li>
+  </ul>
+  <div class="nav-burger" id="burger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="petals-bg">
+    <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+    <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+    <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+    <div class="petal"></div>
+  </div>
+
+  <div class="hero-flower-wrap">
+    <svg class="flower-svg" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="flower-petal">
+        <ellipse cx="110" cy="72" rx="22" ry="42" fill="#e8447a" opacity="0.9"/>
+        <ellipse cx="110" cy="72" rx="22" ry="42" fill="#c9956a" opacity="0.8" transform="rotate(45 110 130)"/>
+        <ellipse cx="110" cy="72" rx="22" ry="42" fill="#e8447a" opacity="0.85" transform="rotate(90 110 130)"/>
+        <ellipse cx="110" cy="72" rx="22" ry="42" fill="#f7c5d5" opacity="0.9" transform="rotate(135 110 130)"/>
+        <ellipse cx="110" cy="72" rx="22" ry="42" fill="#e8447a" opacity="0.9" transform="rotate(180 110 130)"/>
+        <ellipse cx="110" cy="72" rx="22" ry="42" fill="#c9956a" opacity="0.8" transform="rotate(225 110 130)"/>
+        <ellipse cx="110" cy="72" rx="22" ry="42" fill="#e8447a" opacity="0.85" transform="rotate(270 110 130)"/>
+        <ellipse cx="110" cy="72" rx="22" ry="42" fill="#f7c5d5" opacity="0.9" transform="rotate(315 110 130)"/>
+      </g>
+      <g transform="rotate(22.5 110 130) scale(0.62) translate(42 48)">
+        <ellipse cx="110" cy="72" rx="22" ry="42" fill="#fde8ef" opacity="0.95"/>
+        <ellipse cx="110" cy="72" rx="22" ry="42" fill="#f7c5d5" opacity="0.9" transform="rotate(45 110 130)"/>
+        <ellipse cx="110" cy="72" rx="22" ry="42" fill="#fde8ef" opacity="0.95" transform="rotate(90 110 130)"/>
+        <ellipse cx="110" cy="72" rx="22" ry="42" fill="#f7c5d5" opacity="0.9" transform="rotate(135 110 130)"/>
+        <ellipse cx="110" cy="72" rx="22" ry="42" fill="#fde8ef" opacity="0.95" transform="rotate(180 110 130)"/>
+        <ellipse cx="110" cy="72" rx="22" ry="42" fill="#f7c5d5" opacity="0.9" transform="rotate(225 110 130)"/>
+        <ellipse cx="110" cy="72" rx="22" ry="42" fill="#fde8ef" opacity="0.95" transform="rotate(270 110 130)"/>
+        <ellipse cx="110" cy="72" rx="22" ry="42" fill="#f7c5d5" opacity="0.9" transform="rotate(315 110 130)"/>
+      </g>
+      <circle cx="110" cy="130" r="22" fill="#c9956a"/>
+      <circle cx="110" cy="130" r="14" fill="#e8c49a"/>
+      <circle cx="110" cy="130" r="7"  fill="#fff5f8"/>
+      <circle cx="88"  cy="108" r="2.5" fill="#fde8ef" opacity="0.8"/>
+      <circle cx="132" cy="108" r="2.5" fill="#fde8ef" opacity="0.8"/>
+      <circle cx="110" cy="155" r="2"   fill="#fde8ef" opacity="0.7"/>
+    </svg>
+
+    <div class="hero-title">Seni Düşünerek<br>Hazırladım <span>Duygu</span></div>
+    <div class="hero-sub">♥ &nbsp; Her çiçek senin güzelliğinden ilham aldı &nbsp; ♥</div>
+    <div class="hero-cta">
+      <a href="#gallery" class="btn btn-primary">Çiçekleri Gör</a>
+      <a href="#message" class="btn btn-outline">Mesaj At</a>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div id="about">
+  <div class="section-wrap">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <div class="section-label">✿ Sana Dair</div>
+        <h2 class="section-title">Her çiçek senden <em>ilham</em> aldı</h2>
+        <div class="divider"></div>
+        <p>Duygu, bazen kelimeler yetmiyor. Sana ne hissettiğimi anlatmak için bu sayfayı hazırladım — her rengi, her çiçeği seçerken seni düşündüm.</p>
+        <p>Bu pembe tonlar, bu altın ışıklar… hepsi senin sıcaklığından, senin güzelliğinden çalındı. Buradaki her şey sana ait.</p>
+        <div class="stat-row">
+          <div class="stat"><span class="stat-num">∞</span><span class="stat-lab">Sonsuz</span></div>
+          <div class="stat"><span class="stat-num">♥</span><span class="stat-lab">İçtenlik</span></div>
+          <div class="stat"><span class="stat-num">✿</span><span class="stat-lab">Çiçekler</span></div>
+        </div>
+      </div>
+      <div class="flowers-grid reveal">
+        <div class="flower-card"><span class="icon">🌸</span><p>Kiraz Çiçeği<br>Narin &amp; Saf</p></div>
+        <div class="flower-card"><span class="icon">🌹</span><p>Kırmızı Gül<br>Derin &amp; Güçlü</p></div>
+        <div class="flower-card"><span class="icon">🌺</span><p>Hibiskus<br>Canlı &amp; Özel</p></div>
+        <div class="flower-card"><span class="icon">💐</span><p>Buket<br>Sana Özel</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<div id="gallery">
+  <div class="section-wrap">
+    <div class="reveal">
+      <div class="section-label">✿ Çiçek Galerisi</div>
+      <h2 class="section-title">Seni düşünerek <em>seçtim</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="gallery-grid">
+      <div class="g-card reveal" onclick="openModal('🌸','Kiraz Çiçeği','Seni ilk gördüğümde aklıma kiraz çiçeği geldi. O kadar narin, o kadar saf görünüyordun ki — sanki bahar seninle geldi. Bu çiçeği görünce hep seni hatırlayacağım.','♥ ♥ ♥')">
+        <div class="g-card-hearts">♥ ♥</div>
+        <span class="g-card-flower">🌸</span>
+        <div class="g-card-name">Kiraz Çiçeği</div>
+        <p class="g-card-desc">Tıpkı senin gibi — narin, saf ve baharın kendisi.</p>
+      </div>
+      <div class="g-card reveal" onclick="openModal('🌹','Kırmızı Gül','Bu gülü sana verirken söylemek istediğim şeyi biliyorsun. Kırmızı gül gibi güçlü, kırmızı gül gibi güzelsin. Seninle konuşmak istiyorum, bu sadece bir başlangıç.','♥ ♥ ♥ ♥')">
+        <div class="g-card-hearts">♥ ♥ ♥</div>
+        <span class="g-card-flower">🌹</span>
+        <div class="g-card-name">Kırmızı Gül</div>
+        <p class="g-card-desc">Sana veremediğim gülü buraya bıraktım, Duygu.</p>
+      </div>
+      <div class="g-card reveal" onclick="openModal('🌺','Hibiskus','Hibiskus gibi dikkat çekiyorsun — seninle konuşurken her şey değişiyor. O canlılık, o özgünlük tamamen sende var. Bunu fark eden tek kişi ben değilim ama en çok fark eden benim.','♥ ♥')">
+        <div class="g-card-hearts">♥</div>
+        <span class="g-card-flower">🌺</span>
+        <div class="g-card-name">Hibiskus</div>
+        <p class="g-card-desc">Seninle konuşurken her şey güzelleşiyor — tıpkı bu çiçek gibi.</p>
+      </div>
+      <div class="g-card reveal" onclick="openModal('🌷','Lale','Lale kadar zarif, lale kadar değerlisin. Ben bu çiçeği seçerken sadece güzelliğini değil, o duruşunu, o gülüşünü düşündüm. Sen gerçekten çok özelsin Duygu.','♥ ♥ ♥')">
+        <div class="g-card-hearts">♥ ♥</div>
+        <span class="g-card-flower">🌷</span>
+        <div class="g-card-name">Lale</div>
+        <p class="g-card-desc">O zarif duruşun, o gülüşün — tam da bu çiçek gibi.</p>
+      </div>
+      <div class="g-card reveal" onclick="openModal('🌼','Papatya','Seninle sohbet etmek papatya gibi — sade, sıcak ve içten. Karmaşık bir şeye gerek yok, sadece sen olman yeterli. Seninle konuşurken kendimi çok iyi hissediyorum.','♥ ♥ ♥')">
+        <div class="g-card-hearts">♥ ♥ ♥</div>
+        <span class="g-card-flower">🌼</span>
+        <div class="g-card-name">Papatya</div>
+        <p class="g-card-desc">Seninle sohbet etmek — sade, sıcak, içten.</p>
+      </div>
+      <div class="g-card reveal" onclick="openModal('💐','Sana Özel Buket','Bu buketteki her çiçeği seni düşünerek seçtim. Kiraz çiçeğinin narinliğini, gülün tutkusunu, lalenin zarafetini — hepsi sende var. Sana layık olan bu ve daha fazlası. Umarım beğenirsin Duygu.','♥ ♥ ♥ ♥ ♥')">
+        <div class="g-card-hearts">♥ ♥</div>
+        <span class="g-card-flower">💐</span>
+        <div class="g-card-name">Sana Özel Buket</div>
+        <p class="g-card-desc">Her çiçeği seni düşünerek seçtim. Hepsi senin için.</p>
+      </div>
+    </div>
+    <p class="tap-hint reveal">✿ Çiçeklere dokun</p>
+  </div>
+</div>
+
+<!-- FLOWER MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModalOutside(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <span class="modal-flower" id="modalFlower">🌸</span>
+    <div class="modal-name" id="modalName">Çiçek</div>
+    <span class="modal-hearts" id="modalHearts">♥ ♥ ♥</span>
+    <p class="modal-meaning" id="modalMeaning">Anlam...</p>
+  </div>
+</div>
+
+<!-- MESSAGE -->
+<div id="message">
+  <div class="section-wrap">
+    <div class="message-inner">
+      <div class="reveal">
+        <div class="section-label">✿ İletişim</div>
+        <h2 class="section-title">Seninle <em>konuşmak</em> istiyorum</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="wp-card reveal">
+        <div class="wp-icon">💬</div>
+        <div class="wp-label">WhatsApp'tan Yaz</div>
+        <div class="wp-sub">Hızlı, kolay, samimi ♥</div>
+        <a class="btn-wp" href="https://wa.me/905382616437" target="_blank" rel="noopener noreferrer">
+          WhatsApp'ta Mesaj At ♥
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Seni düşünerek hazırladım <span>♥</span> &nbsp;·&nbsp; Duygu Hanım, Sana Özel &nbsp;·&nbsp; <span>✿</span></p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Hamburger
+  function toggleNav(){ document.getElementById('navLinks').classList.toggle('open'); }
+  function closeNav(){ document.getElementById('navLinks').classList.remove('open'); }
+
+  // Flower modal
+  function openModal(flower, name, meaning, hearts){
+    document.getElementById('modalFlower').textContent = flower;
+    document.getElementById('modalName').textContent   = name;
+    document.getElementById('modalMeaning').textContent = meaning;
+    document.getElementById('modalHearts').textContent  = hearts;
+    document.getElementById('modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(){
+    document.getElementById('modal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function closeModalOutside(e){
+    if(e.target === document.getElementById('modal')) closeModal();
+  }
+  document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
+</script>
+</body>
+</html>
